@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Refiloe Rankoroane</title>
+
+    <style>
+        body{
+            margin:0;
+            padding:0;
+            background-image: url('heart.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            font-family:"Poppins", sans-serif;
+            color:#5a0034;
+            overflow-x:hidden;
+        }
+        .heart {
+  font-size: 2rem;
+  animation: float 3s ease-in-out infinite;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+}
+
+@keyframes float {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  100% { transform: translate(-50%, -200%) scale(1.5); opacity: 0; }
+}
+
+
+        .container{
+            max-width:700px;
+            background:purple;
+            color: white;
+            margin:40px auto;
+            padding:40px 25px;
+            border-radius:20px;
+            box-shadow:0 0 25px rgba(0,0,0,0.08);
+            text-align:center;
+        }
+
+        h1{
+            font-size:38px;
+        }
+
+        p{
+            font-size:18px;
+            line-height:1.8;
+            padding:0 5%;
+        }
+
+        /* Music Button */
+        .play-btn{
+            display:inline-block;
+            padding:14px 28px;
+            margin:25px 0;
+            background:#ff5aa7;
+            color:white;
+            border-radius:40px;
+            text-decoration:none;
+            font-size:19px;
+            font-weight:600;
+            cursor:pointer;
+            transition:.3s;
+        }
+        .play-btn:hover{
+            background:#ff1e85;
+            transform:scale(1.05);
+        }
+
+        /* Image Section */
+        .gallery{
+            margin-top:30px;
+            display:flex;
+            flex-wrap:wrap;
+            justify-content:center;
+            gap:18px;
+        }
+        .gallery img{
+            width:200px;
+            height:300px;
+            object-fit:cover;
+            border-radius:18px;
+            box-shadow:0 0 15px rgba(0,0,0,0.15);
+            transition:.3s;
+        }
+        .gallery img:hover{
+            transform:scale(1.06);
+        }
+
+        /* Surprise Button */
+        .surprise-btn{
+            display:inline-block;
+            margin-top:35px;
+            padding:15px 30px;
+            background:#ff4d94;
+            color:white;
+            border-radius:50px;
+            text-decoration:none;
+            font-size:19px;
+            font-weight:600;
+            transition:.3s;
+        }
+        .surprise-btn:hover{
+            background:#ff1e78;
+            transform:scale(1.05);
+        }
+
+        /* Hidden Surprise */
+        #surprise{
+            margin-top:60px;
+            display:none;
+            font-size:21px;
+            color:white;
+            font-weight:600;
+            animation:fadeIn 1s ease forwards;
+        }
+        @keyframes fadeIn{ from{opacity:0;} to{opacity:1;} }
+
+        /* Confetti */
+        #confetti-container{
+            position:fixed;
+            top:0; left:0;
+            width:100%; height:100%;
+            pointer-events:none;
+            display:none;
+        }
+
+        /* Responsive */
+        @media(max-width:600px){
+            h1{font-size:30px;}
+            .gallery img{width:90%; height:250px;}
+            p{font-size:16px;}
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>💖💖💖 To My Love 💖💖💖</h1>
+
+        <p>
+            On this special day, the world was gifted with someone rare  someone made of softness and magic,
+            whose smile carries sunlight and whose heart knows how to love in ways words can hardly hold.
+            The day you were born was the day the universe bloomed a little brighter❤️, because it received you.
+        </p>
+
+        <p>
+            Today, I celebrate you  your laughter, your warmth, your flaws and your beauty,
+            every little moment that makes you who you are.  
+            My wish for you is joy that never fades, love that never leaves, and dreams that unfold like petals.
+            You are deeply loved, endlessly cherished, and beautifully irreplaceable. 💗
+        </p>
+        <div class="heart">🩵</div>
+
+
+        <!-- Play Music Button -->
+        <button class="play-btn" onclick="playSong()">🎵 Play Song</button>
+
+        <audio id="music">
+            <source src="lust.mp3" type="audio/mpeg">
+        </audio>
+
+        <!-- Images -->
+        <div class="gallery">
+            <img src="r1 (1).jpg">
+            <img src="r2.jpg">
+            <img src="r3.jpg">
+        </div>
+
+        <!-- Surprise Button -->
+        <a class="surprise-btn" onclick="showSurprise()">✨ Click For A Surprise ✨</a>
+
+        <div id="surprise">🎉 I love you more than life than itself💜🖤forever yours. 💖</div>
+    </div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-container"></canvas>
+
+    <script>
+        function playSong(){
+            document.getElementById("music").play();
+        }
+
+        function showSurprise(){
+            document.getElementById("surprise").style.display="block";
+            startConfetti();
+        }
+
+        /* Confetti Animation */
+        function startConfetti(){
+            const canvas=document.getElementById("confetti-container");
+            const ctx=canvas.getContext("2d");
+            canvas.style.display="block";
+            canvas.width=window.innerWidth;
+            canvas.height=window.innerHeight;
+
+            const pieces=[];
+            for(let i=0;i<150;i++){
+                pieces.push({
+                    x:Math.random()*canvas.width,
+                    y:Math.random()*canvas.height,
+                    radius:Math.random()*6+2,
+                    color:`hsl(${Math.random()*360},70%,60%)`,
+                    speed:Math.random()*3+1
+                });
+            }
+            function update(){
+                ctx.clearRect(0,0,canvas.width,canvas.height);
+                pieces.forEach(p=>{
+                    p.y+=p.speed;
+                    if(p.y>canvas.height) p.y=0;
+                    ctx.beginPath();
+                    ctx.arc(p.x,p.y,p.radius,0,Math.PI*2);
+                    ctx.fillStyle=p.color;
+                    ctx.fill();
+                });
+                requestAnimationFrame(update);
+            }
+            update();
+        }
+         
+    const numberOfHearts = 100;
+    for (let i = 0; i < numberOfHearts; i++) {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.top = Math.random() * 100 + "vh";
+      heart.style.fontSize = Math.random() * 20 + 20 + "px";
+      heart.style.animationDuration = Math.random() * 5 + 3 + "s";
+      heart.textContent = "❤";
+      document.body.appendChild(heart);
+    }
+  </script>
+</body>
+</html>
